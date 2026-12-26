@@ -297,8 +297,8 @@ local function setup_servers()
                 end
             end,
         },
-        taplo = {},
         templ = {},
+        tombi = {},
         zls = {},
     }
 

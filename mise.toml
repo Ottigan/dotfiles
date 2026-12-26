@@ -29,7 +29,7 @@ run = '''
   mise use -g npm:typescript@latest
   mise use -g npm:@fsouza/prettierd@latest
   mise use -g npm:stylelint@latest
-  mise use -g cargo:taplo-cli@latest
+  mise use -g tombi@latest
   mise use -g cargo:stylua@latest
   mise use -g go:github.com/a-h/templ/cmd/templ@latest
   mise use -g go:golang.org/x/tools/gopls@latest

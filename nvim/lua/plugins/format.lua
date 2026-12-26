@@ -37,7 +37,7 @@ return {
             markdown = { "prettierd" },
             scss = { "stylelint" },
             yaml = { "prettierd" },
-            toml = { "taplo" },
+            toml = { "tombi" },
             lua = { "stylua" },
             zsh = { "shfmt" },
         },
