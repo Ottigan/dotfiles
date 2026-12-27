@@ -1,6 +1,3 @@
-[env]
-MACOS_GHOSTTY_CONFIG = "Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-
 [tasks.tools]
 description = "Install all tools"
 run = '''
@@ -75,10 +72,15 @@ hide = true
 run = '''
   ln -sfn "$MISE_CONFIG_ROOT/ghostty" "$HOME/.config/ghostty"
 
-  if [ "$(uname -s)" = "Darwin" ]; then
-    mkdir -p "$HOME/Library/Application Support/com.mitchellh.ghostty"
-    ln -sfn "$MISE_CONFIG_ROOT/$MACOS_GHOSTTY_CONFIG" "$HOME/$MACOS_GHOSTTY_CONFIG"
-  fi
+  case "$(uname -s)" in
+    Darwin) os=macos ;;
+    *) os=linux ;;
+  esac
+  ln -sfn "$os.ghostty" "$MISE_CONFIG_ROOT/ghostty/os.ghostty"
+
+  # Remove the link left by the old layout, never a real file
+  old="$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+  if [ -L "$old" ]; then rm "$old"; fi
  '''
 
 [tasks.fd]

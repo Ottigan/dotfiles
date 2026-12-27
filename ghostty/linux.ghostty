@@ -1,0 +1,86 @@
+# Linux only, included by config.ghostty through os.ghostty.
+
+# ── Font ──────────────────────────────────────────────
+font-size = 11
+
+# ── Tab bar ───────────────────────────────────────────
+window-show-tab-bar = auto
+gtk-tabs-location = top
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+
+# ── Keybinds ───────────────────────────────────
+# Same as kitty's clear_all_shortcuts: Ghostty's defaults are dropped too.
+# Keep in sync with macos.ghostty.
+keybind = clear
+
+# Clipboard
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard
+
+# Font size
+keybind = all:ctrl+shift+equal=increase_font_size:2
+keybind = all:ctrl+shift+minus=decrease_font_size:2
+keybind = all:ctrl+shift+digit_0=reset_font_size
+
+# App and window management
+keybind = alt+shift+w=quit
+keybind = alt+w=close_surface
+keybind = alt+ctrl+w=close_tab
+keybind = alt+t=new_tab
+keybind = alt+n=new_window
+keybind = alt+r=prompt_tab_title
+keybind = alt+shift+,=reload_config
+keybind = alt+,=text:nvim ~/.config/ghostty/config.ghostty\n
+keybind = alt+d=new_split:right
+keybind = alt+shift+d=new_split:down
+
+# Tab navigation
+keybind = alt+shift+[=previous_tab
+keybind = alt+shift+]=next_tab
+keybind = alt+ctrl+[=move_tab:-1
+keybind = alt+ctrl+]=move_tab:1
+keybind = alt+shift+t=toggle_tab_overview
+keybind = alt+digit_1=goto_tab:1
+keybind = alt+digit_2=goto_tab:2
+keybind = alt+digit_3=goto_tab:3
+keybind = alt+digit_4=goto_tab:4
+keybind = alt+digit_5=goto_tab:5
+
+# Pane navigation
+keybind = alt+h=goto_split:left
+keybind = alt+l=goto_split:right
+keybind = alt+k=goto_split:up
+keybind = alt+j=goto_split:down
+
+# Pane resizing (pixels)
+keybind = alt+ctrl+h=resize_split:left,20
+keybind = alt+ctrl+l=resize_split:right,20
+keybind = alt+ctrl+k=resize_split:up,40
+keybind = alt+ctrl+j=resize_split:down,40
+
+# Tab detaching
+keybind = alt+shift+m=move_tab_to_new_window
+
+# Scrolling
+keybind = alt+arrow_up=scroll_page_lines:-1
+keybind = alt+arrow_down=scroll_page_lines:1
+keybind = alt+shift+arrow_up=scroll_page_up
+keybind = alt+shift+arrow_down=scroll_page_down
+keybind = alt+z=jump_to_prompt:-1
+keybind = alt+x=jump_to_prompt:1
+
+# Scrollback (shift+f opens the OS default text editor)
+keybind = alt+f=start_search
+keybind = performable:escape=end_search
+keybind = alt+shift+f=write_scrollback_file:open
+
+# Utility shortcuts
+keybind = alt+p=toggle_command_palette
+keybind = alt+i=inspector:toggle
+
+# Closest thing to goto_session -1: one window per project
+keybind = alt+.=goto_window:previous
+
+# No Ghostty equivalent: hints, sessions, moving or detaching a pane by key,
+# stepping background opacity.
