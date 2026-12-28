@@ -28,7 +28,7 @@ focus_matching_window var:pane=shell
 
 new_tab Claude
 layout splits
-cd @ROOT@
+cd @ROOT@/@PKG@
 launch zsh -ic 'claude; exec zsh'
 focus
 

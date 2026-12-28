@@ -23,7 +23,7 @@ focus_matching_window var:pane=shell
 
 new_tab Claude
 layout splits
-cd ~/Documents/js-clients.worktrees/evo-red-baron
+cd ~/Documents/js-clients.worktrees/evo-red-baron/packages/games-evo/evo-red-baron
 launch zsh -ic 'claude; exec zsh'
 focus
 
