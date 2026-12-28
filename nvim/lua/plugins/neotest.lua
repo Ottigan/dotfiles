@@ -3,6 +3,7 @@ local jest_config_files = {
     "jest.config.js",
     "jest.config.cjs",
     "jest.config.mjs",
+    "jest.config.mts",
 }
 
 local jest_commands = {

@@ -275,8 +275,16 @@ local function setup_servers()
             -- Defer the schema catalog lookup until jsonls is actually about to
             -- start (i.e. a json/jsonc buffer was opened), instead of building it
             -- unconditionally every time this file's config runs.
-            before_init = function(_, config)
+            before_init = function(params, config)
                 config.settings.json.schemas = require("schemastore").json.schemas()
+
+                -- js-clients formats its JSON with its own scripts (yarn validate-tsconfigs), in a layout
+                -- jsonls would undo: no formatter there, the main checkout and its worktrees alike
+                local root = config.root_dir
+                if root and (root:find("/js%-clients$") or root:find("/js%-clients%.worktrees/")) then
+                    params.initializationOptions =
+                        vim.tbl_extend("force", params.initializationOptions or {}, { provideFormatter = false })
+                end
             end,
         },
         tailwindcss = {

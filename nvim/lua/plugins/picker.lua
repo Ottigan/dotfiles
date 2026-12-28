@@ -57,6 +57,23 @@ return {
     -- Load at startup: setup() replaces `vim.ui.select` (styled by `ui_select`
     -- below), which code actions and other prompts rely on.
     lazy = false,
+    -- fzf-lua's helper processes (grep/files formatting, icons) call back into
+    -- this instance over an RPC socket. By default it lives in macOS's $TMPDIR,
+    -- which the OS cleans of files untouched for ~3 days, so instances open
+    -- longer than that lose it and pickers fail with "Invalid channel" /
+    -- "loop or previous error loading module 'fzf-lua.make_entry'". setup()
+    -- keeps an existing `vim.g.fzf_lua_server`, so start it somewhere durable.
+    init = function()
+        local dir = vim.fn.stdpath("state") .. "/fzf-lua"
+        vim.fn.mkdir(dir, "p")
+        local socket = ("%s/%d.sock"):format(dir, vim.fn.getpid())
+        -- Left behind by a crashed instance that had the same pid.
+        vim.fn.delete(socket)
+        local ok, server = pcall(vim.fn.serverstart, socket)
+        if ok then
+            vim.g.fzf_lua_server = server
+        end
+    end,
     keys = {
         { "<leader>sh", "<cmd>FzfLua help_tags<cr>", desc = "[H]elp" },
         { "<leader>sk", "<cmd>FzfLua keymaps<cr>", desc = "[K]eymaps" },

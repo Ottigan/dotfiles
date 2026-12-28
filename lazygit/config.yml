@@ -3,9 +3,9 @@ promptToReturnFromSubprocess: false
 git:
   diffRenderers:
     - colorArg: always
-      command: delta --side-by-side --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --file-style="omit"
+      command: delta --side-by-side --width={{width}} --paging=never --line-numbers --hyperlinks --hyperlinks-file-link-format="lazygit-edit://{path}:{line}" --file-style="omit"
 os:
-  editpreset: nvim
+  editPreset: nvim
 keybinding:
   commits:
     amendToCommit: "<disabled>" # built-in "amend commit with staged changes"; or move it to another key
@@ -18,7 +18,7 @@ customCommands:
       git commit --fixup={{.SelectedLocalCommit.Hash}} --no-verify && GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash --autostash {{.SelectedLocalCommit.Hash}}~1
 gui:
   sidePanelWidth: 0.2
-  wrapLinesInDiffView: true
+  enlargedSideViewLocation: top # half screen mode ('+'): focused panel on top, diff full-width below
   useHunkModeInDiffView: true
   skipDiscardChangeWarning: true
   showBottomLine: false
