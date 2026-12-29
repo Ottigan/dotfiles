@@ -97,11 +97,11 @@ return {
         "marilari88/neotest-vitest",
     },
     config = function()
-        local js_clients_jest = require("neotest-jest")
+        local jest = require("neotest-jest")
         local neotest = require("neotest")
 
         --- @diagnostic disable: duplicate-set-field
-        js_clients_jest.root = function()
+        jest.root = function()
             return vim.uv.cwd()
         end
 
@@ -110,24 +110,17 @@ return {
             consumers = {
                 child_filetypes = child_filetypes,
             },
-            projects = {
-                ["~/Documents/js-clients"] = {
-                    adapters = {
-                        js_clients_jest({
-                            jestCommand = jest_cmd,
-                            jestConfigFile = function(file)
-                                return find_upward(jest_config_files, file)
-                            end,
-                        }),
-                    },
-                },
-            },
             status = { enabled = true, virtual_text = true, signs = true },
             output = { enabled = true, open_on_run = true },
             discovery = { concurrent = 0, enabled = false },
             adapters = {
                 require("neotest-vitest"),
-                require("neotest-jest"),
+                jest({
+                    jestCommand = jest_cmd,
+                    jestConfigFile = function(file)
+                        return find_upward(jest_config_files, file)
+                    end,
+                }),
                 require("neotest-go"),
             },
         })

@@ -3,8 +3,6 @@ return {
     dependencies = {
         "rcarriga/nvim-dap-ui",
         "nvim-neotest/nvim-nio",
-        { "mason-org/mason.nvim", opts = {} },
-        "jay-babu/mason-nvim-dap.nvim",
         "leoluz/nvim-dap-go",
         -- Inline variable values as virtual text while stepping
         {
@@ -137,22 +135,19 @@ return {
     config = function()
         local dap = require("dap")
 
-        require("mason-nvim-dap").setup({
-            automatic_installation = true,
-            ensure_installed = {
-                "delve",
-                "js",
-            },
-        })
+        -- Both adapters (js-debug and dlv) are installed by mise, see mise-tools.toml.
 
         -- JAVASCRIPT/TYPESCRIPT ──────────────────────────────────────
+        -- js-debug ships as a plain script without an executable for mise to shim.
+        local js_debug =
+            vim.fn.expand("~/.local/share/mise/installs/github-microsoft-vscode-js-debug/latest/src/dapDebugServer.js")
         dap.adapters["pwa-node"] = {
             type = "server",
-            host = "::1",
+            host = "127.0.0.1",
             port = "${port}",
             executable = {
-                command = "js-debug-adapter",
-                args = { "${port}" },
+                command = "node",
+                args = { js_debug, "${port}", "127.0.0.1" },
             },
         }
 

@@ -115,6 +115,7 @@ return {
         image = { enabled = true },
         bigfile = { enabled = true },
         quickfile = { enabled = true },
+        notifier = { enabled = true },
         scratch = {
             win_by_ft = {
                 javascript = js_scratch_win,

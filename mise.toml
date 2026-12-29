@@ -1,54 +1,18 @@
 [tasks.tools]
 description = "Install all tools"
+depends = ["link"]
 run = '''
-  mise use -g node@22.18
-  mise use -g go@latest
-  mise use -g bun@latest
-  mise use -g rust@stable
-  mise use -g fzf@latest
-  mise use -g zoxide@latest
-  mise use -g rg@latest
-  mise use -g neovim@latest
-  mise use -g eza@latest
-  mise use -g ffmpeg@latest
-  mise use -g fastfetch@latest
-  mise use -g lazygit@latest
-  mise use -g fd@latest
-  mise use -g bat@latest
-  mise use -g delta@latest
-  mise use -g git-lfs@latest
-  mise use -g tlrc@latest
-  mise use -g yazi@latest
-  mise use -g starship@latest
-
-  mise use -g npm:vscode-langservers-extracted@latest
-  mise use -g npm:@tailwindcss/language-server@latest
-  mise use -g npm:typescript@latest
-  mise use -g npm:@fsouza/prettierd@latest
-  mise use -g npm:stylelint@latest
-  mise use -g tombi@latest
-  mise use -g cargo:stylua@latest
-  mise use -g go:github.com/a-h/templ/cmd/templ@latest
-  mise use -g go:golang.org/x/tools/gopls@latest
-  mise use -g go:mvdan.cc/sh/v3/cmd/shfmt@latest
-
-  # rust-analyzer ships as a rustup component, so it tracks the toolchain
-  # installed above rather than being a mise tool of its own.
-  rustup component add rust-analyzer
+  # Everything listed in mise-tools.toml
+  mise install
 
   if [ "$(uname -s)" = "Linux" ]; then
-    sudo pacman -S --noconfirm --needed zsh
-    sudo pacman -S --noconfirm --needed ghostty
-    sudo pacman -S --noconfirm --needed lua-language-server
-    sudo pacman -S --noconfirm --needed zls
+    sudo pacman -S --noconfirm --needed zsh kitty
 
     transient_prompt="$HOME/.local/share/zsh-transient-prompt"
     [ -d "$transient_prompt" ] || git clone https://github.com/olets/zsh-transient-prompt "$transient_prompt"
   elif [ "$(uname -s)" = "Darwin" ]; then
     brew install zsh
-    brew install --cask ghostty
-    brew install lua-language-server
-    brew install zls
+    brew install --cask kitty hammerspoon
     brew install olets/tap/zsh-transient-prompt
   fi
 
@@ -57,48 +21,26 @@ run = '''
 
 [tasks.link]
 description = "Link all configs"
-depends = ["lazygit", "ghostty", "fd", "git", "ripgrep", "nvim", "kitty", "starship"]
-
-[tasks.nvim]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/nvim" "$HOME/.config/nvim"'
-
-[tasks.lazygit]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/lazygit" "$HOME/.config/lazygit"'
-
-[tasks.ghostty]
-hide = true
+depends = ["kitty-sessions"]
 run = '''
-  ln -sfn "$MISE_CONFIG_ROOT/ghostty" "$HOME/.config/ghostty"
+  link() {
+    mkdir -p "$(dirname "$2")"
+    ln -sfn "$MISE_CONFIG_ROOT/$1" "$2"
+  }
 
-  case "$(uname -s)" in
-    Darwin) os=macos ;;
-    *) os=linux ;;
-  esac
-  ln -sfn "$os.ghostty" "$MISE_CONFIG_ROOT/ghostty/os.ghostty"
+  for name in fd kitty lazygit nvim starship.toml; do
+    link "$name" "$HOME/.config/$name"
+  done
 
-  # Remove the link left by the old layout, never a real file
-  old="$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
-  if [ -L "$old" ]; then rm "$old"; fi
- '''
+  link mise-tools.toml "$HOME/.config/mise/config.toml"
+  link .gitconfig "$HOME/.gitconfig"
+  link .ripgreprc "$HOME/.ripgreprc"
 
-[tasks.fd]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/fd" "$HOME/.config/fd"'
+  if [ "$(uname -s)" = "Darwin" ]; then
+    link .hammerspoon/init.lua "$HOME/.hammerspoon/init.lua"
+  fi
+'''
 
-[tasks.git]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/.gitconfig" "$HOME/.gitconfig"'
-
-[tasks.ripgrep]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/.ripgreprc" "$HOME/.ripgreprc"'
-
-[tasks.kitty]
-hide = true
-run = 'ln -sfn "$MISE_CONFIG_ROOT/kitty" "$HOME/.config/kitty"'
-
-[tasks.starship]
-hide = true
-run = 'mkdir -p "$HOME/.config" && ln -sfn "$MISE_CONFIG_ROOT/starship.toml" "$HOME/.config/starship.toml"'
+[tasks.kitty-sessions]
+description = "Generate the kitty session files for js-clients packages"
+run = '"$MISE_CONFIG_ROOT/kitty/session-templates/render"'

@@ -20,7 +20,7 @@ vim.api.nvim_create_autocmd("BufReadPost", {
         if
             line > 0
             and line <= lcount
-            and vim.fn.index({ "commit", "gitrebase", "xxd" }, ft) == -1
+            and vim.fn.index({ "gitcommit", "gitrebase", "xxd" }, ft) == -1
             and not vim.o.diff
         then
             pcall(vim.api.nvim_win_set_cursor, 0, mark)

@@ -1,0 +1,40 @@
+# Global tools, linked to ~/.config/mise/config.toml by `mise run link`.
+# `mise use -g <tool>` writes here.
+[tools]
+bat = "latest"
+bun = "latest"
+delta = "latest"
+eza = "latest"
+fastfetch = "latest"
+fd = "latest"
+ffmpeg = "latest"
+fzf = "latest"
+git-lfs = "latest"
+glab = "latest"
+go = "latest"
+lazygit = "latest"
+neovim = "latest"
+node = "22.18"
+rg = "latest"
+rust = { version = "stable", components = "rust-analyzer" }
+starship = "latest"
+tlrc = "latest"
+yazi = "latest"
+zoxide = "latest"
+
+# Language servers, formatters and linters
+"go:github.com/a-h/templ/cmd/templ" = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"go:mvdan.cc/sh/v3/cmd/shfmt" = "latest"
+lua-language-server = "latest"
+"npm:@fsouza/prettierd" = "latest"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:stylelint" = "latest"
+"npm:typescript" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+stylua = "latest"
+tombi = "latest"
+
+# Debug adapters, see nvim/lua/plugins/debug.lua
+"github:microsoft/vscode-js-debug" = { version = "latest", asset_pattern = "js-debug-dap-v*.tar.gz" }
+"go:github.com/go-delve/delve/cmd/dlv" = "latest"

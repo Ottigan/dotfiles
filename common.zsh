@@ -15,7 +15,6 @@ export XDG_PICTURES_DIR="$HOME/Pictures"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 # Make sure this stuff is in the path.
-export PATH="$HOME/.nvim/bin:$PATH"  # Neovim
 export PATH="$HOME/.cargo/bin:$PATH" # Cargo
 export PATH="$HOME/.local/bin:$PATH" # Local scripts
 export PATH="$HOME/go/bin:$PATH"     # Go binaries.
@@ -34,6 +33,10 @@ export SUDO_PROMPT="$(tput setaf 2 bold)Password: $(tput sgr0)"
 # FZF configuration.
 export FZF_DEFAULT_COMMAND="fd --type file"
 export FZF_DEFAULT_OPTS="--height 40% --layout reverse --border --preview 'bat --color=always --line-range :500 {}'"
+# The default file preview makes no sense for history (ctrl-r) and folders (alt-c).
+export FZF_CTRL_R_OPTS="--preview ''"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=1 --color=always {}'"
+source <(fzf --zsh)
 
 # Ripgrep configuration.
 export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
@@ -44,7 +47,6 @@ bindkey "^P" history-beginning-search-backward
 bindkey "^[[B" history-beginning-search-forward
 bindkey "^N" history-beginning-search-forward
 
-alias c=clear
 alias v="nvim"
 alias lg="lazygit"
 alias cd="\z"
@@ -71,25 +73,20 @@ function convertToMp4() {
   done
 }
 
+# Jump to a folder in the current repo, from anywhere inside it: gd [query]
 function gd() {
-  local dir=$(fd --type directory --hidden --follow --exclude .git --exclude node_modules . |
-    fzf --preview 'eza --tree --level=2 --color=always {} | head -30')
-
-  if [[ -d $dir ]]; then
-    cd "$dir"
-  else
-    echo "No directory selected."
-  fi
+  local root dir
+  root=$(git rev-parse --show-toplevel 2>/dev/null) || root=$PWD
+  dir=$(builtin cd -- "$root" && fd --type directory --max-depth 3 |
+    fzf --query "$*" --select-1 --exit-0 --preview 'eza --tree --level=1 --color=always {}') &&
+    builtin cd -- "$root/$dir"
 }
 
+# Search file contents and open the match at its line: vf <pattern>
 function vf() {
-  fd --type file --hidden --follow --exclude .git --exclude node_modules . |
-    fzf --preview 'bat --color=always --line-range :500 {}' --bind 'enter:become(nvim -- {})'
-}
-
-function vd() {
-  fd --type directory --hidden --follow --exclude .git --exclude node_modules . |
-    fzf --preview 'eza --tree --level=2 --color=always {} | head -30' --bind 'enter:become(nvim -- {})'
+  rg --color=always --line-number --no-heading --no-column -- "${1:?usage: vf <pattern>}" |
+    fzf --ansi --delimiter : --preview 'bat --color=always --highlight-line {2} {1}' \
+      --preview-window '+{2}/2' --bind 'enter:become(nvim +{2} -- {1})'
 }
 
 function kill-port() {

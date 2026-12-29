@@ -307,7 +307,6 @@ local function setup_servers()
         },
         templ = {},
         tombi = {},
-        zls = {},
     }
 
     for name, config in pairs(servers) do
