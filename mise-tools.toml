@@ -38,3 +38,6 @@ tombi = "latest"
 # Debug adapters, see nvim/lua/plugins/debug.lua
 "github:microsoft/vscode-js-debug" = { version = "latest", asset_pattern = "js-debug-dap-v*.tar.gz" }
 "go:github.com/go-delve/delve/cmd/dlv" = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node"]
